@@ -1,0 +1,57 @@
+{
+  // Name of the Dev Container and main image to use.  
+  "name": "Titan Distributed System (Java 21 + Node 20)",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  // Use 'features' to add additional tools to the Dev Container. Added features will be installed on top of the base image.
+  // We are adding following features:
+  // - Docker-in-Docker (DinD) to enable Docker commands within the container (it includes Docker CLI and Docker Compose)
+  // - Node.js version 20 for building frontend applications and running JavaScript tools
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "moby": true,
+      "azureDnsAutoDetection": true,
+      "installDockerBuildx": true,
+      "installMaven": true,
+      "mavenVersion": "latest"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    }
+  },
+  // Add the VS Code extensions we want installed in the Dev Container
+  // We are adding following extensions:
+  // - Java Extension Pack: Essential extensions for Java development
+  // - Spring Boot Extension Pack: Tools for developing Spring Boot applications
+  // - REST Client: To test RESTful APIs directly from VS Code  
+  // - Trivy Vulnerability Scanner: For scanning container images for vulnerabilities
+  // - YAML Support by Red Hat: For editing YAML files
+  // - EditorConfig: To maintain consistent coding styles
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "pivotal.vscode-spring-boot",
+        "humao.rest-client",
+        "aquasecurity.trivy-vulnerability-scanner",
+        "redhat.vscode-yaml",
+        "EditorConfig.EditorConfig"
+      ]
+    }
+  },
+  "mounts": [
+    "source=${env:USERPROFILE}\\.ssh,target=/home/vscode/.ssh-personal,type=bind,consistency=cached"
+  ],
+  // Post create command to verify installations and set up Git configuration
+  // This command does the following:
+  // 1. Copies SSH keys from the mounted location to the default SSH directory and sets appropriate permissions
+  // 2. Configures Git with the user's name and email for commits
+  // 3. Verifies Maven and Node.js installations by printing their versions.
+  "postCreateCommand": "cp -r /home/vscode/.ssh-personal /home/vscode/.ssh && chmod 600 /home/vscode/.ssh/id_* && git config --global --add safe.directory /workspace && git config --global user.name 'utkarshk8' && git config --global user.email 'utkr8402@gmail.com' && git remote add origin git@github.com:utkarshk8/titanstore.git || true && echo 'Personal Git configured!' && mvn -version && node -v && echo 'Dev Container Ready To Go!'",
+  // Important: This maps your laptop's project folder into the container
+  // It allows you to work on your code using VS Code while running it inside the container
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "workspaceFolder": "/workspace"
+}
