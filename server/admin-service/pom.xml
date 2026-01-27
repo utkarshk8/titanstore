@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ===================================== -->
+    <!-- Parent: TitanStore Master POM         -->
+    <!-- ===================================== -->
+    <parent>
+        <groupId>com.titanstore</groupId>
+        <artifactId>titanstore-parent</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+        <relativePath>../../master-pom.xml</relativePath>
+    </parent>
+
+    <!-- ===================================== -->
+    <!-- Admin Service Coordinates             -->
+    <!-- ===================================== -->
+    <artifactId>admin-service</artifactId>
+    <name>Admin Service</name>
+    <description>Admin Service for binary upload and management</description>
+
+    <!-- ===================================== -->
+    <!-- Service-Specific Dependencies         -->
+    <!-- (Add ONLY if this service needs       -->
+    <!-- something the others don't)           -->
+    <!-- ===================================== -->
+    <dependencies>
+        <!-- All common dependencies inherited from parent -->
+        <!-- Add service-specific deps here if needed -->
+    </dependencies>
+
+</project>

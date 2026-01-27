@@ -1,0 +1,68 @@
+# ===================================
+# Multi-stage Dockerfile
+# Supports: Java Spring Boot services
+# Future: Add Node.js stage for frontend
+# ===================================
+
+# ===================================
+# Java Build Stage
+# ===================================
+FROM maven:3.9-eclipse-temurin-21 AS java-build
+
+WORKDIR /app
+
+# Copy parent POM
+COPY master-pom.xml .
+
+# Copy all services (for dependency resolution)
+COPY server/ server/
+
+# Build argument to specify which service to build
+ARG SERVICE_NAME
+
+# Build the specific service
+RUN mvn clean package -pl server/${SERVICE_NAME} -am -DskipTests
+
+# ===================================
+# Java Runtime Stage
+# ===================================
+FROM eclipse-temurin:21-jre-alpine AS java-runtime
+
+WORKDIR /app
+
+# Install curl for healthchecks
+RUN apk add --no-cache curl
+
+# Copy JAR from build stage
+ARG SERVICE_NAME
+COPY --from=java-build /app/server/${SERVICE_NAME}/target/*.jar app.jar
+
+# Expose default port
+EXPOSE 8080
+
+# Run application
+ENTRYPOINT ["java", "-jar", "app.jar"]
+
+# ===================================
+# Node.js Build Stage (Future Frontend)
+# Uncomment when adding frontend
+# ===================================
+# FROM node:20-alpine AS node-build
+# WORKDIR /app
+# ARG SERVICE_NAME
+# COPY client/${SERVICE_NAME}/package*.json ./
+# RUN npm ci
+# COPY client/${SERVICE_NAME}/ .
+# RUN npm run build
+
+# ===================================
+# Node.js Runtime Stage (Future Frontend)
+# ===================================
+# FROM node:20-alpine AS node-runtime
+# WORKDIR /app
+# ARG SERVICE_NAME
+# COPY --from=node-build /app/dist ./dist
+# COPY --from=node-build /app/package*.json ./
+# RUN npm ci --production
+# EXPOSE 3000
+# CMD ["npm", "start"]

@@ -1,4 +1,8 @@
 services:
+
+  # ===================================
+  # Infra Services
+  # ===================================
   postgres:
     image: postgres:15
     container_name: titanstore-postgres
@@ -97,6 +101,42 @@ services:
       interval: 15s
       timeout: 10s
       retries: 10
+
+  # ===================================
+  # Application Services(Spring Boot APIS)
+  # ===================================
+  
+  admin-service:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.service
+      args:
+        SERVICE_NAME: admin-service
+    container_name: titanstore-admin-service
+    ports:
+      - "8080:8080"
+    environment:
+      # Spring Boot configuration
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/software_downloads
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
 
 volumes:
   postgres_data:

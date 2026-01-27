@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/console.xml"/>
+    <appender name="stdout" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+        	<includeCallerData>true</includeCallerData>
+            <fieldNames>
+                <callerFile>fileName</callerFile>
+                <callerMethod>methodName</callerMethod>
+                <callerLine>lineNumber</callerLine>
+                <callerClass>className</callerClass>                            
+            </fieldNames>
+            <customFields>{"appName":"admin-service"}</customFields>
+            <providers>
+                <timestamp>
+                    <timeZone>EST</timeZone>
+                </timestamp>
+                <pattern>
+                    <pattern>
+                        {
+                        "sessionId": "$sessionId",
+                        "level": "%level",
+                        "thread": "%thread",
+                        "class": "%logger{40}",
+                        "message": "%message",
+                        "exception": "%ex{full}"
+                        }
+                    </pattern>
+                </pattern>
+            </providers>
+        </encoder>
+    </appender>
+    <root level="info">
+        <appender-ref ref="stdout" />
+    </root>
+</configuration>
