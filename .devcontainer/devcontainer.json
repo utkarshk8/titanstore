@@ -33,13 +33,27 @@
     "vscode": {
       "extensions": [
         "vscjava.vscode-java-pack",
-        "pivotal.vscode-spring-boot",
-        "humao.rest-client",
-        "aquasecurity.trivy-vulnerability-scanner",
-        "redhat.vscode-yaml",
-        "EditorConfig.EditorConfig"
-      ]
+        "vscjava.vscode-spring-boot-dashboard",
+        "vscjava.vscode-maven",
+        "redhat.java"
+      ],
+      "settings": {
+        "java.jdt.ls.java.home": "/usr/lib/jvm/msopenjdk-current",
+        "java.home": "/usr/lib/jvm/msopenjdk-current",
+        "java.configuration.runtimes": [
+          {
+            "name": "JavaSE-21",
+            "path": "/usr/lib/jvm/msopenjdk-current",
+            "default": true
+          }
+        ],
+        "maven.executable.path": "/usr/bin/mvn"
+      }
     }
+  },
+  "remoteEnv": {
+    "JAVA_HOME": "/usr/lib/jvm/msopenjdk-current",
+    "M2_HOME": "/usr/share/maven"
   },
   "mounts": [
     "source=${env:USERPROFILE}\\.ssh,target=/home/vscode/.ssh-personal,type=bind,consistency=cached"

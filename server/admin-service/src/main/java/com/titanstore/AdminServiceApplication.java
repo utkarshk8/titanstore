@@ -1,4 +1,4 @@
-package com.titanstore.admin_service;
+package com.titanstore;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
