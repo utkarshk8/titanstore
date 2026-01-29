@@ -29,7 +29,7 @@
     <!-- ===================================== -->
     <dependencies>
         <!-- All common dependencies inherited from parent -->
-        <!-- Add service-specific deps here if needed -->
+        <!-- Add service-specific dependencies here if needed -->
     </dependencies>
 
 </project>
